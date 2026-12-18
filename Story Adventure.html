@@ -1158,14 +1158,13 @@ function renderStoryCards(list) {
 }
 
 const CATEGORIES = [
-  { key: 7, icon: '🐷', title: 'Peppa Pig Book Adventure', sub: '5 happy books', cardClass: 'card-c3', filter: s => s.collection === 'peppa' },
-  { key: 6, icon: '❄️', title: 'Elsa Book Adventure', sub: '5 magical books', cardClass: 'card-c5', filter: s => s.collection === 'elsa' },
-
-  { key: 5, icon: '💙', title: 'Bluey Book Adventure', sub: '5 playful books', cardClass: 'card-c2', filter: s => s.collection === 'blue' },
   { key: 1, icon: '👶', title: "My First Stories", sub: 'New to books', cardClass: 'card-c6', filter: s => s.level === 1 },
   { key: 2, icon: '🌱', title: 'I Can Start Reading', sub: 'Age ~3–4', cardClass: 'card-c4', filter: s => s.level === 2 },
   { key: 3, icon: '⭐', title: 'I Can Read More', sub: 'Age ~3–5', cardClass: 'card-c1', filter: s => s.level === 3 },
-  { key: 4, icon: '🚀', title: 'I Can Read a Story', sub: 'Age ~4–5', cardClass: 'card-c5', filter: s => s.level === 4 }
+  { key: 4, icon: '🚀', title: 'I Can Read a Story', sub: 'Age ~4–5', cardClass: 'card-c5', filter: s => s.level === 4 },
+  { key: 7, icon: '🐷', title: 'Peppa Pig Book Adventure', sub: '5 happy books', cardClass: 'card-c3', filter: s => s.collection === 'peppa' },
+  { key: 5, icon: '💙', title: 'Bluey Book Adventure', sub: '5 playful books', cardClass: 'card-c2', filter: s => s.collection === 'blue' },
+  { key: 6, icon: '❄️', title: 'Elsa Book Adventure', sub: '5 magical books', cardClass: 'card-c5', filter: s => s.collection === 'elsa' }
 ];
 
 let currentCategoryKey = null;
