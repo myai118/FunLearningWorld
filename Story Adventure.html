@@ -2453,6 +2453,13 @@ function stopReading() {
   showCategories();
 }
 
+// Expose launch functions for reliable button clicks in every browser context.
+window.playStory = playStory;
+window.openCategory = openCategory;
+window.playCharacterStory = playCharacterStory;
+window.showCategoryStories = showCategoryStories;
+window.backToLibrary = backToLibrary;
+
 renderCategories();
 showCategories();
 initSettings();
