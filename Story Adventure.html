@@ -1202,8 +1202,9 @@ function renderCategories() {
 }
 
 function openCategory(key) {
-  if (key === 7) {
-    playPeppaStory(1);
+  const characterCollections = { 5: 'blue', 6: 'elsa', 7: 'peppa' };
+  if (characterCollections[key]) {
+    playCharacterStory(characterCollections[key], 1);
     return;
   }
   showCategoryStories(key);
@@ -1251,7 +1252,7 @@ function playStory(id) {
 
 let starsCollected = 0;
 let idleTimer = null;
-let peppaAutoTimer = null;
+let characterAutoTimer = null;
 
 function resetIdleTimer() {
   clearTimeout(idleTimer);
@@ -1357,25 +1358,19 @@ function renderScene() {
 
   const choicesBox = document.getElementById('choices');
   if (!scene.choices || scene.choices.length === 0) {
-    if (currentStory.collection === 'blue') {
-      choicesBox.innerHTML = currentStory.bookNumber < 5
-        ? `<button class="choice-btn" onclick="playNextBlueStory()">💙 Read Book ${currentStory.bookNumber + 1}</button><button class="choice-btn" onclick="backToLibrary()">📚 Choose a Book</button>`
-        : `<button class="choice-btn" onclick="playBlueStory(1)">🎉 Read All 5 Again</button><button class="choice-btn" onclick="backToLibrary()">📚 Choose a Book</button>`;
-    } else if (currentStory.collection === 'elsa') {
-      choicesBox.innerHTML = currentStory.bookNumber < 5
-        ? `<button class="choice-btn" onclick="playNextElsaStory()">❄️ Read Book ${currentStory.bookNumber + 1}</button><button class="choice-btn" onclick="backToLibrary()">📚 Choose a Book</button>`
-        : `<button class="choice-btn" onclick="playElsaStory(1)">🎉 Read All 5 Again</button><button class="choice-btn" onclick="backToLibrary()">📚 Choose a Book</button>`;
-    } else if (currentStory.collection === 'peppa') {
+    if (['blue', 'elsa', 'peppa'].includes(currentStory.collection)) {
+      const collection = currentStory.collection;
+      const icons = { blue: '💙', elsa: '❄️', peppa: '🐷' };
       if (currentStory.bookNumber < 5) {
-        choicesBox.innerHTML = `<p style="text-align:center;color:#777;font-weight:700;margin:4px 0 10px;">🐷 Book ${currentStory.bookNumber + 1} will start automatically…</p><button class="choice-btn" onclick="stopPeppaAutoPlay()">⏹ Stop and choose another story</button>`;
-        clearTimeout(peppaAutoTimer);
-        peppaAutoTimer = setTimeout(() => {
-          if (currentStory && currentStory.collection === 'peppa' && currentStory.bookNumber < 5) {
-            playNextPeppaStory();
+        choicesBox.innerHTML = `<p style="text-align:center;color:#777;font-weight:700;margin:4px 0 10px;">${icons[collection]} Book ${currentStory.bookNumber + 1} will start automatically…</p><button class="choice-btn" onclick="stopCharacterAutoPlay()">⏹ Stop and choose another story</button>`;
+        clearTimeout(characterAutoTimer);
+        characterAutoTimer = setTimeout(() => {
+          if (currentStory && currentStory.collection === collection && currentStory.bookNumber < 5) {
+            playCharacterStory(collection, currentStory.bookNumber + 1);
           }
         }, 2500);
       } else {
-        choicesBox.innerHTML = `<button class="choice-btn" onclick="playPeppaStory(1)">🎉 Read All 5 Again</button><button class="choice-btn" onclick="backToLibrary()">📚 Choose a Book</button>`;
+        choicesBox.innerHTML = `<button class="choice-btn" onclick="playCharacterStory(collection, 1)">🎉 Read All 5 Again</button><button class="choice-btn" onclick="backToLibrary()">📚 Choose a Book</button>`;
       }
     } else if (currentStory.navMode === 'level') {
     } else if (currentStory.navMode === 'level') {
@@ -1427,14 +1422,9 @@ function spawnSparkleBurst() {
   }
 }
 
-function stopPeppaAutoPlay() {
-  clearTimeout(peppaAutoTimer);
-  backToLibrary();
-}
-
 function backToLibrary() {
   clearTimeout(idleTimer);
-  clearTimeout(peppaAutoTimer);
+  clearTimeout(characterAutoTimer);
   if (SPEECH_SUPPORTED) window.speechSynthesis.cancel();
   document.getElementById('gameCard').classList.remove('active');
   document.getElementById('libraryView').style.display = 'block';
@@ -1446,28 +1436,25 @@ function backToLibrary() {
   }
 }
 
-function playBlueStory(bookNumber) {
-  const story = STORIES.find(s => s.collection === 'blue' && s.bookNumber === bookNumber);
+function playCharacterStory(collection, bookNumber) {
+  const story = STORIES.find(s => s.collection === collection && s.bookNumber === bookNumber);
   if (story) playStory(story.id);
 }
+function playBlueStory(bookNumber) { playCharacterStory('blue', bookNumber); }
 function playNextBlueStory() {
-  if (currentStory && currentStory.collection === 'blue') playBlueStory(currentStory.bookNumber + 1);
+  if (currentStory && currentStory.collection === 'blue') playCharacterStory('blue', currentStory.bookNumber + 1);
 }
-
-function playElsaStory(bookNumber) {
-  const story = STORIES.find(s => s.collection === 'elsa' && s.bookNumber === bookNumber);
-  if (story) playStory(story.id);
-}
+function playElsaStory(bookNumber) { playCharacterStory('elsa', bookNumber); }
 function playNextElsaStory() {
-  if (currentStory && currentStory.collection === 'elsa') playElsaStory(currentStory.bookNumber + 1);
+  if (currentStory && currentStory.collection === 'elsa') playCharacterStory('elsa', currentStory.bookNumber + 1);
 }
-
-function playPeppaStory(bookNumber) {
-  const story = STORIES.find(s => s.collection === 'peppa' && s.bookNumber === bookNumber);
-  if (story) playStory(story.id);
-}
+function playPeppaStory(bookNumber) { playCharacterStory('peppa', bookNumber); }
 function playNextPeppaStory() {
-  if (currentStory && currentStory.collection === 'peppa') playPeppaStory(currentStory.bookNumber + 1);
+  if (currentStory && currentStory.collection === 'peppa') playCharacterStory('peppa', currentStory.bookNumber + 1);
+}
+function stopCharacterAutoPlay() {
+  clearTimeout(characterAutoTimer);
+  backToLibrary();
 }
 
 function playNextInLevel() {
