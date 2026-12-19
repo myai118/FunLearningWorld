@@ -2171,16 +2171,19 @@ function renderCategories() {
     `;
   });
   box.innerHTML = html;
-  box.querySelectorAll('button[data-category-key]').forEach(button => {
-    button.addEventListener('click', () => {
-      const startStory = button.dataset.startStory;
-      if (startStory) {
-        playStory(startStory);
-      } else {
-        openCategory(Number(button.dataset.categoryKey));
-      }
-    });
-  });
+}
+
+function handleCategoryCardClick(event) {
+  const button = event.target.closest('#categoryCards button[data-category-key]');
+  if (!button) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  const startStory = button.getAttribute('data-start-story');
+  if (startStory) {
+    playStory(startStory);
+  } else {
+    openCategory(Number(button.getAttribute('data-category-key')));
+  }
 }
 
 function openCategory(key) {
@@ -2453,12 +2456,13 @@ function stopReading() {
   showCategories();
 }
 
-// Expose launch functions for reliable button clicks in every browser context.
+// Expose launch functions and capture category clicks reliably in every browser context.
 window.playStory = playStory;
 window.openCategory = openCategory;
 window.playCharacterStory = playCharacterStory;
 window.showCategoryStories = showCategoryStories;
 window.backToLibrary = backToLibrary;
+document.addEventListener('click', handleCategoryCardClick, true);
 
 renderCategories();
 showCategories();
