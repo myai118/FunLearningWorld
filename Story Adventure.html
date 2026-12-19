@@ -1235,6 +1235,7 @@ function showCategoryStories(key) {
 }
 
 function playStory(id) {
+  clearTimeout(characterAutoTimer);
   currentStory = STORIES.find(s => s.id === id);
   if (!currentStory) return;
   currentSceneIndex = 0;
@@ -1362,7 +1363,7 @@ function renderScene() {
       const collection = currentStory.collection;
       const icons = { blue: '💙', elsa: '❄️', peppa: '🐷' };
       if (currentStory.bookNumber < 5) {
-        choicesBox.innerHTML = `<p style="text-align:center;color:#777;font-weight:700;margin:4px 0 10px;">${icons[collection]} Book ${currentStory.bookNumber + 1} will start automatically…</p><button class="choice-btn" onclick="stopCharacterAutoPlay()">⏹ Stop and choose another story</button>`;
+        choicesBox.innerHTML = `<p style="text-align:center;color:#777;font-weight:700;margin:4px 0 10px;">${icons[collection]} Book ${currentStory.bookNumber + 1} will start automatically…</p>`;
         clearTimeout(characterAutoTimer);
         characterAutoTimer = setTimeout(() => {
           if (currentStory && currentStory.collection === collection && currentStory.bookNumber < 5) {
@@ -1370,7 +1371,7 @@ function renderScene() {
           }
         }, 2500);
       } else {
-        choicesBox.innerHTML = `<button class="choice-btn" onclick="playCharacterStory(collection, 1)">🎉 Read All 5 Again</button><button class="choice-btn" onclick="backToLibrary()">📚 Choose a Book</button>`;
+        choicesBox.innerHTML = `<p style="text-align:center;color:#777;font-weight:700;margin:4px 0 10px;">🎉 You finished all 5 books!</p>`;
       }
     } else if (currentStory.navMode === 'level') {
     } else if (currentStory.navMode === 'level') {
@@ -1451,10 +1452,6 @@ function playNextElsaStory() {
 function playPeppaStory(bookNumber) { playCharacterStory('peppa', bookNumber); }
 function playNextPeppaStory() {
   if (currentStory && currentStory.collection === 'peppa') playCharacterStory('peppa', currentStory.bookNumber + 1);
-}
-function stopCharacterAutoPlay() {
-  clearTimeout(characterAutoTimer);
-  backToLibrary();
 }
 
 function playNextInLevel() {
