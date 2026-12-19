@@ -2144,8 +2144,8 @@ const CATEGORIES = [
   { key: 7, icon: '🐷', title: 'Peppa Pig Book Adventure', sub: '5 happy books', cardClass: 'card-c3', group: "Child's Favourite Characters", filter: s => s.collection === 'peppa' },
   { key: 5, icon: '💙', title: 'Bluey Book Adventure', sub: '5 playful books', cardClass: 'card-c2', group: "Child's Favourite Characters", filter: s => s.collection === 'blue' },
   { key: 6, icon: '❄️', title: 'Elsa Book Adventure', sub: '5 magical books', cardClass: 'card-c5', group: "Child's Favourite Characters", filter: s => s.collection === 'elsa' },
-  { key: 8, icon: '🦈', title: 'Baby Shark Book Adventure', sub: '5 ocean books', cardClass: 'card-c2', group: "Child's Favourite Characters", startStory: 'baby-1-big-swim', filter: s => s.collection === 'baby' },
-  { key: 9, icon: '🎭', title: 'Sesame Street Book Adventure', sub: '5 friendly books', cardClass: 'card-c1', group: "Child's Favourite Characters", startStory: 'sesame-1-elmos-red-ball', filter: s => s.collection === 'sesame' }
+  { key: 8, icon: '🦈', title: 'Baby Shark Book Adventure', sub: '5 ocean books', cardClass: 'card-c2', group: "Child's Favourite Characters", filter: s => s.collection === 'baby' },
+  { key: 9, icon: '🎭', title: 'Sesame Street Book Adventure', sub: '5 friendly books', cardClass: 'card-c1', group: "Child's Favourite Characters", filter: s => s.collection === 'sesame' }
 ];
 
 let currentCategoryKey = null;
@@ -2163,7 +2163,7 @@ function renderCategories() {
     }
     const count = STORIES.filter(c.filter).length;
     html += `
-      <button type="button" class="story-card ${c.cardClass}" style="animation-delay:${i * 0.08}s" data-category-key="${c.key}"${c.startStory ? ` data-start-story="${c.startStory}"` : ''}>
+      <button type="button" class="story-card ${c.cardClass}" style="animation-delay:${i * 0.08}s" data-category-key="${c.key}">
         <span class="icon">${c.icon}</span>
         <h4>${c.title}</h4>
         <p>${c.sub} · ${count} ${count === 1 ? 'story' : 'stories'}</p>
