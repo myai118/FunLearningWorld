@@ -39,6 +39,15 @@ h1 {
 .category-title.medium { background: linear-gradient(135deg, #f9844a, #ff5400); }
 .category-title.long { background: linear-gradient(135deg, #9d4edd, #5a189a); }
 .category-empty { color: #999; font-size: 13px; font-style: italic; padding: 4px 4px 10px; }
+.category-group-title {
+  grid-column: 1 / -1; margin: 8px 0 0; padding: 10px 16px;
+  border-radius: 16px; color: #fff; font-size: 19px; font-weight: 800;
+  background: linear-gradient(135deg, #ff69b4, #9d4edd);
+  box-shadow: 0 4px 0 rgba(0,0,0,0.12);
+}
+@media (max-width: 600px) {
+  .category-group-title { font-size: 16px; padding: 8px 12px; }
+}
 
 .category-select-wrap { margin-bottom: 24px; }
 .category-select {
@@ -1162,25 +1171,34 @@ const CATEGORIES = [
   { key: 2, icon: '🌱', title: 'I Can Start Reading', sub: 'Age ~3–4', cardClass: 'card-c4', filter: s => s.level === 2 },
   { key: 3, icon: '⭐', title: 'I Can Read More', sub: 'Age ~3–5', cardClass: 'card-c1', filter: s => s.level === 3 },
   { key: 4, icon: '🚀', title: 'I Can Read a Story', sub: 'Age ~4–5', cardClass: 'card-c5', filter: s => s.level === 4 },
-  { key: 7, icon: '🐷', title: 'Peppa Pig Book Adventure', sub: '5 happy books', cardClass: 'card-c3', filter: s => s.collection === 'peppa' },
-  { key: 5, icon: '💙', title: 'Bluey Book Adventure', sub: '5 playful books', cardClass: 'card-c2', filter: s => s.collection === 'blue' },
-  { key: 6, icon: '❄️', title: 'Elsa Book Adventure', sub: '5 magical books', cardClass: 'card-c5', filter: s => s.collection === 'elsa' }
+  { key: 7, icon: '🐷', title: 'Peppa Pig Book Adventure', sub: '5 happy books', cardClass: 'card-c3', group: "Child's Favourite Characters", filter: s => s.collection === 'peppa' },
+  { key: 5, icon: '💙', title: 'Bluey Book Adventure', sub: '5 playful books', cardClass: 'card-c2', group: "Child's Favourite Characters", filter: s => s.collection === 'blue' },
+  { key: 6, icon: '❄️', title: 'Elsa Book Adventure', sub: '5 magical books', cardClass: 'card-c5', group: "Child's Favourite Characters", filter: s => s.collection === 'elsa' }
 ];
 
 let currentCategoryKey = null;
 
 function renderCategories() {
   const box = document.getElementById('categoryCards');
-  box.innerHTML = CATEGORIES.map((c, i) => {
+  let lastGroup = null;
+  let html = '';
+  CATEGORIES.forEach((c, i) => {
+    if (c.group && c.group !== lastGroup) {
+      html += `<div class="category-group-title">${c.group}</div>`;
+      lastGroup = c.group;
+    } else if (!c.group) {
+      lastGroup = null;
+    }
     const count = STORIES.filter(c.filter).length;
-    return `
+    html += `
       <button class="story-card ${c.cardClass}" style="animation-delay:${i * 0.08}s" onclick="showCategoryStories(${c.key})">
         <span class="icon">${c.icon}</span>
         <h4>${c.title}</h4>
         <p>${c.sub} · ${count} ${count === 1 ? 'story' : 'stories'}</p>
       </button>
     `;
-  }).join('');
+  });
+  box.innerHTML = html;
 }
 
 function showCategories() {
