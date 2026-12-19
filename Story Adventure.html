@@ -2163,7 +2163,7 @@ function renderCategories() {
     }
     const count = STORIES.filter(c.filter).length;
     html += `
-      <button class="story-card ${c.cardClass}" style="animation-delay:${i * 0.08}s" onclick="${c.startStory ? `playStory('${c.startStory}')` : `openCategory(${c.key})`}">
+      <button type="button" class="story-card ${c.cardClass}" style="animation-delay:${i * 0.08}s" data-category-key="${c.key}"${c.startStory ? ` data-start-story="${c.startStory}"` : ''}>
         <span class="icon">${c.icon}</span>
         <h4>${c.title}</h4>
         <p>${c.sub} · ${count} ${count === 1 ? 'story' : 'stories'}</p>
@@ -2171,6 +2171,16 @@ function renderCategories() {
     `;
   });
   box.innerHTML = html;
+  box.querySelectorAll('button[data-category-key]').forEach(button => {
+    button.addEventListener('click', () => {
+      const startStory = button.dataset.startStory;
+      if (startStory) {
+        playStory(startStory);
+      } else {
+        openCategory(Number(button.dataset.categoryKey));
+      }
+    });
+  });
 }
 
 function openCategory(key) {
