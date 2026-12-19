@@ -147,6 +147,26 @@ h1 {
 .scene-5d .depth-mid { opacity: .62; animation: depthMid 6s ease-in-out infinite; }
 .scene-5d .depth-front { opacity: .8; animation: depthFront 4.5s ease-in-out infinite; }
 .scene-5d .scene-character-set { filter: drop-shadow(0 15px 4px rgba(26,67,87,.2)); }
+.scene-character-pose { transform-box: fill-box; transform-origin: center; transition: transform .35s ease; }
+.scene-character-pose.pose-rain { transform: translate(-18px, 3px) rotate(-2deg) scale(.96); }
+.scene-character-pose.pose-water { transform: translate(23px, 9px) rotate(2deg) scale(.9); }
+.scene-character-pose.pose-snow { transform: translate(10px, -3px) rotate(-3deg) scale(.94); }
+.scene-character-pose.pose-music { transform: translate(-4px, 4px) rotate(4deg) scale(1.02); }
+.scene-character-pose.pose-fort { transform: translate(-12px, 8px) scale(.94); }
+.scene-character-pose.pose-treasure { transform: translate(22px, 4px) rotate(3deg) scale(.91); }
+.scene-character-pose.pose-garden { transform: translate(-20px, 5px) rotate(-3deg) scale(.93); }
+.scene-character-pose.pose-picnic { transform: translate(15px, 8px) rotate(2deg) scale(.91); }
+.scene-character-pose.pose-ball { transform: translate(-8px, -7px) rotate(-4deg) scale(1.05); }
+.scene-character-pose.pose-food { transform: translate(17px, 8px) rotate(2deg) scale(.92); }
+.scene-character-pose.pose-rainbow { transform: translate(-10px, -8px) rotate(-2deg) scale(1.03); }
+.scene-character-pose.pose-bedtime { transform: translate(3px, 15px) rotate(-2deg) scale(.86); opacity: .94; }
+.scene-character-pose.pose-family { transform: translate(0, 1px) scale(.9); }
+.scene-character-pose.pose-magic { transform: translate(0, -5px) scale(1.01); }
+.action-overlay { transform-box: fill-box; transform-origin: center; pointer-events: none; filter: drop-shadow(0 6px 3px rgba(28,66,96,.18)); }
+.action-overlay.bounce { animation: propBob 1.8s ease-in-out infinite; }
+.action-overlay.wiggle { animation: actionWiggle 1.2s ease-in-out infinite; }
+.action-overlay.twirl { animation: magicSpark 1.5s ease-in-out infinite; }
+@keyframes actionWiggle { 0%,100% { transform: rotate(-4deg) translateY(1px); } 50% { transform: rotate(5deg) translateY(-5px); } }
 @keyframes depthHalo { 0%,100% { transform: scale(.98); opacity: .35; } 50% { transform: scale(1.04); opacity: .6; } }
 @keyframes depthBack { 0%,100% { transform: translateX(-4px) scale(1.02); } 50% { transform: translateX(5px) scale(1.05); } }
 @keyframes depthMid { 0%,100% { transform: translateY(2px); } 50% { transform: translateY(-4px); } }
@@ -2508,6 +2528,36 @@ function getSceneVisual(scene, sceneIndex) {
   return { theme, variant, motion, decor };
 }
 
+function getCharacterActionOverlay(collection, theme, variant) {
+  if (collection !== 'peppa') return '';
+  const overlays = {
+    rain: [
+      '<g class="action-overlay bounce"><path d="M151 55 Q205 16 259 55" fill="none" stroke="#ef476f" stroke-width="8"/><path d="M205 55 V87" stroke="#8b5e3c" stroke-width="5"/><path d="M174 221 Q193 214 210 221 V239 Q192 246 174 239Z M223 221 Q240 214 257 221 V239 Q240 246 223 239Z" fill="#ffd166" stroke="#d69e2e" stroke-width="4"/><path d="M158 219 Q173 200 188 219 M247 219 Q262 200 277 219" fill="none" stroke="#63c5e5" stroke-width="6"/></g>',
+      '<g class="action-overlay wiggle"><path d="M153 55 Q205 17 257 55" fill="none" stroke="#118ab2" stroke-width="8"/><path d="M205 55 V88" stroke="#8b5e3c" stroke-width="5"/><path d="M168 221 Q190 214 209 222 V239 Q188 246 168 239Z M224 222 Q243 214 262 222 V239 Q242 246 224 239Z" fill="#ffd166" stroke="#d69e2e" stroke-width="4"/><circle cx="151" cy="211" r="7" fill="#dff8ff"/><circle cx="274" cy="211" r="7" fill="#dff8ff"/></g>',
+      '<g class="action-overlay twirl"><path d="M152 54 Q205 16 258 54" fill="none" stroke="#06d6a0" stroke-width="8"/><path d="M205 54 V88" stroke="#8b5e3c" stroke-width="5"/><path d="M172 221 Q192 213 210 221 V239 Q191 246 172 239Z M224 221 Q243 213 261 221 V239 Q242 246 224 239Z" fill="#ffd166" stroke="#d69e2e" stroke-width="4"/><path d="M154 215 Q205 180 278 215" fill="none" stroke="#4e9fce" stroke-width="5"/></g>'
+    ],
+    water: [
+      '<g class="action-overlay bounce"><ellipse cx="211" cy="177" rx="77" ry="40" fill="none" stroke="#ff6fae" stroke-width="12"/><path d="M178 98 Q205 87 232 98" fill="none" stroke="#118ab2" stroke-width="8"/><circle cx="184" cy="98" r="11" fill="#8ee8ff" stroke="#118ab2" stroke-width="4"/><circle cx="237" cy="98" r="11" fill="#8ee8ff" stroke="#118ab2" stroke-width="4"/><path d="M195 98 H226" stroke="#118ab2" stroke-width="5"/><circle cx="151" cy="132" r="8" fill="#d9fbff"/><circle cx="276" cy="118" r="6" fill="#d9fbff"/></g>',
+      '<g class="action-overlay wiggle"><ellipse cx="211" cy="176" rx="78" ry="41" fill="none" stroke="#ffd166" stroke-width="12"/><path d="M178 99 Q205 87 232 99" fill="none" stroke="#118ab2" stroke-width="8"/><circle cx="184" cy="99" r="11" fill="#8ee8ff" stroke="#118ab2" stroke-width="4"/><circle cx="237" cy="99" r="11" fill="#8ee8ff" stroke="#118ab2" stroke-width="4"/><path d="M195 99 H226" stroke="#118ab2" stroke-width="5"/><path d="M145 126 q12 -17 24 0 M260 126 q12 -17 24 0" fill="none" stroke="#d9fbff" stroke-width="5"/></g>',
+      '<g class="action-overlay bounce"><ellipse cx="211" cy="176" rx="78" ry="41" fill="none" stroke="#06d6a0" stroke-width="12"/><path d="M178 99 Q205 87 232 99" fill="none" stroke="#118ab2" stroke-width="8"/><circle cx="184" cy="99" r="11" fill="#8ee8ff" stroke="#118ab2" stroke-width="4"/><circle cx="237" cy="99" r="11" fill="#8ee8ff" stroke="#118ab2" stroke-width="4"/><path d="M195 99 H226" stroke="#118ab2" stroke-width="5"/><text x="134" y="95" font-size="24">💧</text><text x="278" y="147" font-size="22">🐚</text></g>'
+    ],
+    snow: '<g class="action-overlay bounce"><path d="M164 139 Q205 154 246 139" fill="none" stroke="#ef476f" stroke-width="15"/><path d="M174 137 L166 157 M236 137 L245 157" stroke="#ffd166" stroke-width="7"/><circle cx="170" cy="102" r="13" fill="#8ecae6" stroke="#118ab2" stroke-width="4"/><circle cx="242" cy="102" r="13" fill="#8ecae6" stroke="#118ab2" stroke-width="4"/><text x="145" y="53" font-size="28">❄️</text><text x="263" y="68" font-size="25">❄️</text></g>',
+    music: '<g class="action-overlay wiggle"><path d="M154 82 L154 169 M154 82 L198 70 V153" fill="none" stroke="#7b2d26" stroke-width="7"/><ellipse cx="150" cy="177" rx="22" ry="12" fill="#ffd166"/><ellipse cx="194" cy="161" rx="22" ry="12" fill="#ff69b4"/><text x="271" y="80" font-size="35">♫</text><text x="124" y="57" font-size="28">♪</text></g>',
+    fort: '<g class="action-overlay bounce"><path d="M150 95 Q205 62 260 95 L244 211 Q205 229 166 211Z" fill="#ffafcc" opacity=".88"/><path d="M155 95 Q205 72 255 95" fill="none" stroke="#fff" stroke-width="6"/><circle cx="205" cy="136" r="22" fill="#8ecae6"/><text x="272" y="70" font-size="30">⭐</text></g>',
+    treasure: '<g class="action-overlay twirl"><path d="M165 54 Q205 18 245 54 L232 80 H178Z" fill="#f6c644" stroke="#bd8b38" stroke-width="5"/><path d="M205 23 V58" stroke="#8f5527" stroke-width="5"/><path d="M182 195 L227 178 L262 205 L214 222Z" fill="#ffe8a3" stroke="#bd8b38" stroke-width="5"/><circle cx="224" cy="197" r="7" fill="#ef476f"/><text x="274" y="128" font-size="29">🔎</text></g>',
+    garden: '<g class="action-overlay bounce"><path d="M169 72 Q205 48 241 72" fill="none" stroke="#4caf50" stroke-width="9"/><circle cx="174" cy="69" r="11" fill="#ff69b4"/><circle cx="205" cy="57" r="11" fill="#ffd166"/><circle cx="236" cy="69" r="11" fill="#9d4edd"/><path d="M250 181 Q280 162 302 184 L286 218 H250Z" fill="#8ecae6" stroke="#118ab2" stroke-width="4"/><path d="M250 185 Q279 153 306 181" fill="none" stroke="#118ab2" stroke-width="5"/><path d="M297 188 Q330 178 340 151" fill="none" stroke="#4e9fce" stroke-width="6"/></g>',
+    picnic: '<g class="action-overlay bounce"><path d="M158 192 H255 V226 H158Z" fill="#bd6b36" stroke="#8b5e3c" stroke-width="5"/><path d="M174 192 Q206 151 239 192" fill="none" stroke="#8b5e3c" stroke-width="7"/><circle cx="185" cy="205" r="9" fill="#ef476f"/><circle cx="213" cy="204" r="9" fill="#ffd166"/><circle cx="239" cy="205" r="9" fill="#06d6a0"/><text x="275" y="80" font-size="28">🍎</text></g>',
+    ball: '<g class="action-overlay wiggle"><circle cx="173" cy="198" r="28" fill="#ef476f" stroke="#fff" stroke-width="4"/><path d="M153 187 Q173 200 193 187 M156 215 Q173 200 191 215" fill="none" stroke="#fff" stroke-width="4"/><path d="M128 190 H102 M128 202 H95" stroke="#fff" stroke-width="5" stroke-linecap="round"/><text x="272" y="78" font-size="29">🏆</text></g>',
+    food: '<g class="action-overlay bounce"><path d="M170 76 Q205 50 240 76 L232 96 H178Z" fill="#fff" stroke="#ef476f" stroke-width="4"/><circle cx="205" cy="63" r="8" fill="#ef476f"/><path d="M164 198 Q205 175 246 198 V220 H164Z" fill="#fff" stroke="#bd6b36" stroke-width="5"/><circle cx="190" cy="199" r="8" fill="#ef476f"/><circle cx="217" cy="193" r="8" fill="#ffd166"/><text x="271" y="82" font-size="28">🍪</text></g>',
+    rainbow: '<g class="action-overlay twirl"><path d="M160 211 Q205 130 250 211" fill="none" stroke="#ef476f" stroke-width="8"/><path d="M174 211 Q205 154 236 211" fill="none" stroke="#ffd166" stroke-width="8"/><path d="M205 137 V80" stroke="#8b5e3c" stroke-width="5"/><path d="M205 80 L220 103 L248 106 L226 123 L232 150 L205 135 L178 150 L184 123 L162 106 L190 103Z" fill="#ffd166" stroke="#d69e2e" stroke-width="3"/></g>',
+    bedtime: '<g class="action-overlay bounce"><path d="M166 92 L205 51 L244 92 L232 112 H178Z" fill="#7b61a8"/><circle cx="205" cy="62" r="8" fill="#fff1b8"/><path d="M153 185 Q205 158 257 185 V226 H153Z" fill="#ffafcc" stroke="#ef7b9a" stroke-width="5"/><text x="270" y="72" font-size="29">💤</text></g>',
+    family: '<g class="action-overlay twirl"><path d="M205 86 V36" stroke="#8b5e3c" stroke-width="4"/><path d="M205 35 C168 5 153 57 205 70 C257 57 242 5 205 35Z" fill="#ef476f" opacity=".92"/><path d="M168 179 Q205 145 242 179" fill="none" stroke="#ef476f" stroke-width="12" stroke-linecap="round"/><text x="273" y="74" font-size="28">💖</text></g>',
+    magic: '<g class="action-overlay twirl"><path d="M158 201 L251 103" stroke="#8b5e3c" stroke-width="6"/><path d="M251 103 L264 125 L285 129 L269 144 L273 166 L251 154 L229 166 L233 144 L217 129 L238 125Z" fill="#ffd166" stroke="#d69e2e" stroke-width="3"/><text x="142" y="88" font-size="29">✨</text></g>'
+  };
+  const overlay = overlays[theme] || overlays.magic;
+  return Array.isArray(overlay) ? overlay[variant % overlay.length] : overlay;
+}
+
 function renderFavoriteArt(collection, scene, sceneIndex) {
   const visual = getSceneVisual(scene, sceneIndex);
   const spark = '<text class="magic-spark" x="505" y="48" font-size="28">✦</text><text class="magic-spark" x="72" y="62" font-size="20">✧</text>';
@@ -2596,7 +2646,7 @@ function renderFavoriteArt(collection, scene, sceneIndex) {
       </g></g>
       <g transform="translate(456 92) scale(.52)"><g class="hero-secondary"><circle cx="100" cy="95" r="72" fill="#f6c644"/><circle cx="80" cy="78" r="16" fill="#fff"/><circle cx="120" cy="78" r="16" fill="#fff"/><circle cx="84" cy="81" r="7"/><circle cx="116" cy="81" r="7"/></g></g>`;
   }
-  characters = `<g class="scene-character-set ${visual.motion}">${characters}</g>`;
+  characters = `<g class="scene-character-pose pose-${visual.theme}"><g class="scene-character-set ${visual.motion}">${characters}</g></g>${getCharacterActionOverlay(collection, visual.theme, visual.variant)}`;
   const sceneId = `${collection}-${sceneIndex}`;
   const depth = `
     <defs><filter id="shadow-${sceneId}" x="-30%" y="-30%" width="160%" height="180%">
