@@ -231,6 +231,14 @@ h1 {
 @keyframes magicSpark { 0%,100% { opacity: .35; transform: scale(.7) rotate(0deg); } 50% { opacity: 1; transform: scale(1.25) rotate(18deg); } }
 .favorite-scene .scene-text { font-size: 22px; font-weight: 750; }
 .favorite-scene .progress-dots .dot.done { background: #ffb703; }
+.favorite-game { padding: 20px; background: linear-gradient(145deg, #fff 0%, #fff8fc 58%, #f3f9ff 100%); }
+.favorite-game .scene-art { height: min(48vw, 390px); min-height: 300px; border: 5px solid rgba(255,255,255,.9); box-shadow: 0 12px 0 rgba(48,74,99,.12), 0 18px 30px rgba(48,74,99,.14); }
+.favorite-game .scene-text { margin: 18px auto 12px; max-width: 820px; padding: 14px 18px; border-radius: 20px; background: rgba(255,255,255,.82); box-shadow: 0 5px 14px rgba(62,84,104,.08); }
+.page-label { display: none; text-align: center; margin: -10px 0 14px; color: #8c5b77; font-size: 12px; font-weight: 900; letter-spacing: 1.2px; }
+.favorite-game .page-label { display: block; }
+.next-page-btn { background: linear-gradient(135deg, #ff69b4, #9d4edd); box-shadow: 0 7px 0 #7431a6, 0 10px 20px rgba(157,78,221,.24); font-size: 21px; min-height: 64px; }
+.next-page-btn:hover { filter: brightness(1.08) saturate(1.12); transform: translateY(-3px) scale(1.015); }
+@keyframes storybookPage { from { opacity: .15; transform: perspective(900px) rotateY(-8deg) translateX(34px) scale(.98); } to { opacity: 1; transform: perspective(900px) rotateY(0) translateX(0) scale(1); } }
 .sparkle { position: absolute; font-size: 22px; animation: twinkle 1.8s ease-in-out infinite; }
 .sparkle.s1 { top: 12%; left: 10%; animation-delay: 0s; }
 .sparkle.s2 { top: 20%; right: 12%; animation-delay: 0.5s; }
@@ -458,6 +466,10 @@ h1 {
   }
   .replay-btn { min-height: 46px; padding: 10px 14px; }
   .parent-link { font-size: 13px; padding: 10px; }
+  .favorite-game { padding: 14px; }
+  .favorite-game .scene-art { height: 58vw; min-height: 245px; border-width: 3px; }
+  .favorite-game .scene-text { font-size: 18px; padding: 12px 10px; }
+  .next-page-btn { font-size: 19px; min-height: 58px; }
 }
 @media (max-width: 360px) {
   .story-grid { gap: 8px; }
@@ -543,6 +555,7 @@ h1 {
       <span class="back-link" onclick="backToLibrary()">← Back</span>
     </div>
     <div class="progress-dots" id="progressDots"></div>
+    <div class="page-label" id="pageLabel" aria-live="polite"></div>
     <div class="scene-art" id="sceneArt">
       <span class="sparkle s1">✨</span><span class="sparkle s2">⭐</span>
       <span class="sparkle s3">💫</span><span class="sparkle s4">✨</span>
@@ -2698,11 +2711,13 @@ function renderScene() {
   const scene = currentStory.scenes[currentSceneIndex];
   const artBox = document.getElementById('sceneArt');
   const isFavorite = FAVORITE_COLLECTIONS.includes(currentStory.collection);
+  const gameCardEl = document.getElementById('gameCard');
+  gameCardEl.classList.toggle('favorite-game', isFavorite);
   artBox.classList.toggle('favorite-scene', isFavorite);
   artBox.style.background = `linear-gradient(135deg, ${scene.colors[0]} 0%, ${scene.colors[1]} 100%)`;
   artBox.style.animation = 'none';
   void artBox.offsetWidth;
-  artBox.style.animation = 'sceneSlideIn 0.4s ease-out';
+  artBox.style.animation = isFavorite ? 'storybookPage 0.65s ease-out' : 'sceneSlideIn 0.4s ease-out';
 
   const emojiEl = document.getElementById('sceneEmoji');
   emojiEl.textContent = scene.emoji;
@@ -2728,6 +2743,11 @@ function renderScene() {
 
   const dots = document.getElementById('progressDots');
   dots.innerHTML = currentStory.scenes.map((_, i) => `<div class="dot ${i <= currentSceneIndex ? 'done' : ''}"></div>`).join('');
+  const pageLabel = document.getElementById('pageLabel');
+  if (pageLabel) {
+    pageLabel.textContent = isFavorite ? `PAGE ${currentSceneIndex + 1} OF ${currentStory.scenes.length}` : '';
+    pageLabel.style.display = isFavorite ? 'block' : 'none';
+  }
 
   if (currentStory.level === 1) {
     spawnBubbles();
@@ -2735,7 +2755,18 @@ function renderScene() {
   }
 
   const choicesBox = document.getElementById('choices');
-  if (!scene.choices || scene.choices.length === 0) {
+  if (isFavorite) {
+    clearTimeout(characterAutoTimer);
+    const isLastPage = !scene.choices || scene.choices.length === 0;
+    const nextLabel = isLastPage
+      ? (currentStory.bookNumber < 5 ? `📖 Next Book ${currentStory.bookNumber + 1} ➜` : '🎉 Finish Story')
+      : '▶️ Next Page';
+    choicesBox.innerHTML = `<button class="choice-btn next-page-btn" onclick="goToNextFavoritePage()">${nextLabel}</button>`;
+    if (isLastPage) {
+      spawnConfetti();
+      bounceMascot();
+    }
+  } else if (!scene.choices || scene.choices.length === 0) {
     if (['blue', 'elsa', 'peppa', 'baby', 'sesame'].includes(currentStory.collection)) {
       const collection = currentStory.collection;
       const icons = { blue: '💙', elsa: '❄️', peppa: '🐷', baby: '🦈', sesame: '🎭' };
@@ -2763,6 +2794,23 @@ function renderScene() {
   }
 
   resetIdleTimer();
+}
+
+function goToNextFavoritePage() {
+  if (!currentStory || !FAVORITE_COLLECTIONS.includes(currentStory.collection)) return;
+  clearTimeout(characterAutoTimer);
+  bounceMascot();
+  const scene = currentStory.scenes[currentSceneIndex];
+  if (scene && scene.choices && scene.choices.length) {
+    currentSceneIndex = scene.choices[0].nextScene;
+    renderScene();
+    return;
+  }
+  if (currentStory.bookNumber < 5) {
+    playCharacterStory(currentStory.collection, currentStory.bookNumber + 1);
+  } else {
+    backToLibrary();
+  }
 }
 
 function goToScene(idx) {
