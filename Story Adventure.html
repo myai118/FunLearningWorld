@@ -2463,6 +2463,7 @@ function getSceneVisual(scene, sceneIndex) {
   const words = `${scene.text || ''} ${scene.emoji || ''}`.toLowerCase();
   const rules = [
     ['rainbow', /rainbow|colour|color/],
+    ['family', /family|mummy|daddy|parent|hug|towel|clean|wipe|together/],
     ['rain', /rain(?!bow)|rainy|drip|puddle|mud|boots/],
     ['water', /water|swim|sea|ocean|bubble|coral|shell|fish|turtle|whale|dolphin|crab/],
     ['snow', /snow|ice|snowy|frost|cocoa/],
@@ -2474,7 +2475,7 @@ function getSceneVisual(scene, sceneIndex) {
     ['ball', /ball|roll|catch/],
     ['food', /cookie|snack|cheese|fruit|eat|milk/],
     ['bedtime', /sleep|snooze|bed|moon|star|goodnight|yawn/],
-    ['family', /family|hug|sister|friend|share|together/]
+    ['family', /sister|friend|share/]
   ];
   const match = rules.find(([, pattern]) => pattern.test(words));
   const theme = match ? match[0] : 'magic';
@@ -2585,7 +2586,7 @@ function getCharacterActionOverlay(collection, theme, variant) {
     food: '<g class="action-overlay bounce"><path d="M170 76 Q205 50 240 76 L232 96 H178Z" fill="#fff" stroke="#ef476f" stroke-width="4"/><circle cx="205" cy="63" r="8" fill="#ef476f"/><path d="M164 198 Q205 175 246 198 V220 H164Z" fill="#fff" stroke="#bd6b36" stroke-width="5"/><circle cx="190" cy="199" r="8" fill="#ef476f"/><circle cx="217" cy="193" r="8" fill="#ffd166"/><text x="271" y="82" font-size="28">🍪</text></g>',
     rainbow: '<g class="action-overlay twirl"><path d="M160 211 Q205 130 250 211" fill="none" stroke="#ef476f" stroke-width="8"/><path d="M174 211 Q205 154 236 211" fill="none" stroke="#ffd166" stroke-width="8"/><path d="M205 137 V80" stroke="#8b5e3c" stroke-width="5"/><path d="M205 80 L220 103 L248 106 L226 123 L232 150 L205 135 L178 150 L184 123 L162 106 L190 103Z" fill="#ffd166" stroke="#d69e2e" stroke-width="3"/></g>',
     bedtime: '<g class="action-overlay bounce"><path d="M166 92 L205 51 L244 92 L232 112 H178Z" fill="#7b61a8"/><circle cx="205" cy="62" r="8" fill="#fff1b8"/><path d="M153 185 Q205 158 257 185 V226 H153Z" fill="#ffafcc" stroke="#ef7b9a" stroke-width="5"/><text x="270" y="72" font-size="29">💤</text></g>',
-    family: '<g class="action-overlay twirl"><path d="M205 86 V36" stroke="#8b5e3c" stroke-width="4"/><path d="M205 35 C168 5 153 57 205 70 C257 57 242 5 205 35Z" fill="#ef476f" opacity=".92"/><path d="M168 179 Q205 145 242 179" fill="none" stroke="#ef476f" stroke-width="12" stroke-linecap="round"/><text x="273" y="74" font-size="28">💖</text></g>',
+    family: '<g class="action-overlay twirl"><path d="M205 86 V36" stroke="#8b5e3c" stroke-width="4"/><path d="M205 35 C168 5 153 57 205 70 C257 57 242 5 205 35Z" fill="#ef476f" opacity=".92"/><path d="M158 178 Q205 145 252 178" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round"/><path d="M158 178 Q205 145 252 178" fill="none" stroke="#8ecae6" stroke-width="6" stroke-linecap="round"/><path d="M168 194 Q205 169 242 194" fill="none" stroke="#ffafcc" stroke-width="8" stroke-linecap="round"/><text x="273" y="74" font-size="28">💖</text></g>',
     magic: '<g class="action-overlay twirl"><path d="M158 201 L251 103" stroke="#8b5e3c" stroke-width="6"/><path d="M251 103 L264 125 L285 129 L269 144 L273 166 L251 154 L229 166 L233 144 L217 129 L238 125Z" fill="#ffd166" stroke="#d69e2e" stroke-width="3"/><text x="142" y="88" font-size="29">✨</text></g>'
   };
   const overlay = overlays[theme] || overlays.magic;
