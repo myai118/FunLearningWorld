@@ -2206,6 +2206,14 @@ function showCategories() {
 }
 
 function showCategoryStories(key) {
+  if (key === 8) {
+    playStory('baby-1-big-swim');
+    return;
+  }
+  if (key === 9) {
+    playStory('sesame-1-elmos-red-ball');
+    return;
+  }
   currentCategoryKey = key;
   const category = CATEGORIES.find(c => c.key === key);
   document.getElementById('categoryTitle').textContent = `${category.icon} ${category.title}`;
