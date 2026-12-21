@@ -2246,6 +2246,14 @@ function buildSpeechParts(scene) {
     parts.push('What should happen next?');
     scene.choices.forEach((c, i) => parts.push(`Button ${i + 1}: ${c.text}`));
     parts.push('Tap a button to choose!');
+  } else if (currentStory) {
+    if (FAVORITE_COLLECTIONS.includes(currentStory.collection)) {
+      parts.push(currentStory.bookNumber < 5 ? `Tap Next Book ${currentStory.bookNumber + 1} to keep reading!` : 'Tap Finish Story. The end!');
+    } else if (currentStory.navMode === 'level') {
+      parts.push('Tap Next Story to read another story, or tap Stop Reading.');
+    } else {
+      parts.push('Tap the button to play another story!');
+    }
   }
   return parts;
 }
@@ -2761,7 +2769,9 @@ function renderScene() {
     const nextLabel = isLastPage
       ? (currentStory.bookNumber < 5 ? `📖 Next Book ${currentStory.bookNumber + 1} ➜` : '🎉 Finish Story')
       : '▶️ Next Page';
-    choicesBox.innerHTML = `<button class="choice-btn next-page-btn" onclick="goToNextFavoritePage()">${nextLabel}</button>`;
+    choicesBox.innerHTML = isLastPage
+      ? `<button class="choice-btn next-page-btn" onclick="goToNextFavoritePage()">${nextLabel}</button>`
+      : scene.choices.map(c => `<button class="choice-btn" onclick="goToScene(${c.nextScene})">${c.text}</button>`).join('');
     if (isLastPage) {
       spawnConfetti();
       bounceMascot();
